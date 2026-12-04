@@ -8,6 +8,8 @@ import { DecisionPanel, PassScreen } from './Decision';
 import { chips } from './format';
 import { Setup } from './Setup';
 import { SidePanel } from './SidePanel';
+import { useStats } from './statsStore';
+import { Tutorial, tutorialSeen } from './Tutorial';
 import { setSoundEnabled, sfx } from './sound';
 import { Table, ordinal } from './Table';
 
@@ -38,6 +40,8 @@ function useSnapshot(table: LocalTable): Snapshot {
 function Game({ table, onQuit, onRestart }: { table: LocalTable; onQuit: () => void; onRestart: (s: GameSettings) => void }) {
   const snap = useSnapshot(table);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [tutorialOpen, setTutorialOpen] = useState(() => !tutorialSeen());
+  const [stats, resetStats] = useStats(snap);
   const { view } = snap;
   useSounds(snap);
 
@@ -57,6 +61,7 @@ function Game({ table, onQuit, onRestart }: { table: LocalTable; onQuit: () => v
           {snap.carry > 0 && <span className="carry-pill">Next pot <b>{chips(snap.carry)}</b></span>}
         </div>
         <div className="tb-actions">
+          <button className="icon-btn" aria-label="How to play" title="How to play" onClick={() => setTutorialOpen(true)}>?</button>
           <button className="icon-btn" onClick={() => setSettingsOpen(true)}>Settings</button>
           <button className="icon-btn" onClick={onQuit}>Menu</button>
         </div>
@@ -75,12 +80,13 @@ function Game({ table, onQuit, onRestart }: { table: LocalTable; onQuit: () => v
             )}
           </div>
         </div>
-        <SidePanel snap={snap} />
+        <SidePanel snap={snap} stats={stats} onResetStats={resetStats} />
       </div>
 
       {passName && snap.passTo && <PassScreen name={passName} onReveal={() => table.reveal(snap.passTo!)} />}
       {snap.status === 'game-over' && <GameOver snap={snap} onAgain={() => onRestart(snap.settings)} onMenu={onQuit} />}
       {settingsOpen && <SettingsModal prefs={snap.prefs} onChange={(p) => table.setPrefs(p)} onClose={() => setSettingsOpen(false)} />}
+      {tutorialOpen && <Tutorial onClose={() => setTutorialOpen(false)} />}
     </div>
   );
 }
@@ -188,13 +194,14 @@ function useSounds(snap: Snapshot) {
     const v = snap.view;
     if (!p || !v) return;
     const pv = p.view;
-    if (!pv || pv.handNumber !== v.handNumber) { sfx.card(); return; }
+    if (!pv || pv.handNumber !== v.handNumber) { sfx.deal(); return; }
     const added = v.events.slice(pv.events.length);
     for (const e of added) {
       if (e.t === 'street') sfx.card();
       else if (e.t === 'action') {
         if (e.type === 'fold') sfx.fold();
         else if (e.type === 'check') sfx.check();
+        else if (e.allIn) sfx.allin();
         else sfx.chips();
       } else if (e.t === 'award' && e.id === snap.viewerId) sfx.win();
       else if (e.t === 'reveal') sfx.turn();

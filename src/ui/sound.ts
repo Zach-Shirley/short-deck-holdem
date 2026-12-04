@@ -70,4 +70,12 @@ export const sfx = {
     tone(1320, 0.3, 0.1, 'sine', 0.24);
   },
   turn: () => tone(880, 0.12, 0.08, 'sine'),
+  /** A new hand: a quick riffle of card taps. */
+  deal: () => [0, 70, 140, 210].forEach((ms) => setTimeout(() => noise(0.07, 2600 + ms * 4, 0.3, 0.8), ms)),
+  /** Chips pushed all-in: a low thump and a rising shimmer. */
+  allin: () => {
+    tone(90, 0.35, 0.22, 'sine');
+    [600, 800, 1000, 1300].forEach((f, k) => tone(f, 0.16, 0.05, 'triangle', 0.05 + k * 0.05));
+    noise(0.3, 1800, 0.2, 1);
+  },
 };

@@ -2,16 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 import type { Snapshot } from '../host/table';
 import { VARIANT } from '../variant';
 import { describeEvents } from './format';
+import { StatsPanel } from './StatsPanel';
+import type { Stats } from './statsStore';
 
-export function SidePanel({ snap }: { snap: Snapshot }) {
-  const [tab, setTab] = useState<'log' | 'rules'>('log');
+export function SidePanel({ snap, stats, onResetStats }: { snap: Snapshot; stats: Stats; onResetStats: () => void }) {
+  const [tab, setTab] = useState<'log' | 'stats' | 'rules'>('log');
   return (
     <aside className="side">
       <div className="tabs">
         <button className={tab === 'log' ? 'on' : ''} onClick={() => setTab('log')}>Hand log</button>
+        <button className={tab === 'stats' ? 'on' : ''} onClick={() => setTab('stats')}>Stats</button>
         <button className={tab === 'rules' ? 'on' : ''} onClick={() => setTab('rules')}>Rules</button>
       </div>
-      <div className="side-body">{tab === 'log' ? <Log snap={snap} /> : <Rules />}</div>
+      <div className="side-body">{tab === 'log' ? <Log snap={snap} /> : tab === 'stats' ? <StatsPanel snap={snap} stats={stats} onReset={onResetStats} /> : <Rules />}</div>
     </aside>
   );
 }
