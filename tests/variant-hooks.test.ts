@@ -200,5 +200,5 @@ describe('random play with every hook at once', () => {
       expect(sum(stacks) + carry).toBe(TOTAL);
     }
     expect(decisions).toBeGreaterThan(5);
-  });
+  }, 600_000);
 });

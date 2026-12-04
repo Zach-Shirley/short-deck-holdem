@@ -193,9 +193,9 @@ export const shortDeckRanking: HandRanking = {
     { name: 'Flush', example: 'A♦ J♦ 9♦ 8♦ 6♦' },
     L['Full House'],
     { name: 'Straight', example: 'A 9 8 7 6 (nine high)' },
-    L['Three of a Kind'],
-    L['Two Pair'],
-    L['One Pair'],
-    L['High Card'],
+    { name: 'Three of a Kind', example: '8♠ 8♥ 8♦ K♣ 7♠' },
+    { name: 'Two Pair', example: 'J♠ J♥ 7♦ 7♣ A♠' },
+    { name: 'One Pair', example: '10♠ 10♥ 8♦ 7♣ 6♠' },
+    { name: 'High Card', example: 'A♠ J♥ 9♦ 8♣ 6♠' },
   ],
 };

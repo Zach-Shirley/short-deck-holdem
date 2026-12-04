@@ -526,3 +526,31 @@ button, .chip-btn, input[type='range'] { touch-action: manipulation; -webkit-tap
   .board .card .c-pip { font-size: 24px; }
   .card-slot { width: 44px; height: 63px; }
 }
+
+/* Phones, round 2: multi-pot showdown banners stay compact and wide; setup controls are tappable. */
+@media (max-width: 560px) {
+  .winner-banner { width: calc(100vw - 20px); gap: 4px; }
+  .wb-row { width: 100%; flex-wrap: wrap; justify-content: center; gap: 4px 8px; padding: 5px 8px; font-size: 12px; text-align: center; }
+  .wb-text { flex: 1 1 100%; min-width: 0; }
+  .wb-pot { font-size: 10px; }
+  .wb-note { font-size: 11px; }
+  .seg button { min-height: 40px; padding: 6px 12px; }
+  .icon-btn { min-height: 40px; min-width: 40px; }
+  .tab, .tabs button { min-height: 40px; }
+  input[type='checkbox'] { width: 22px; height: 22px; }
+  .seat-count button { min-width: 40px; min-height: 40px; }
+}
+
+/* Narrow phones: slimmer board and plates so side seats stop covering the first and last board cards. */
+@media (max-width: 420px) {
+  .board { gap: 3px; }
+  .board .card, .board .card-slot { width: 39px; height: 56px; }
+  .plate { min-width: 68px; padding: 3px 5px; }
+  .seat:not(.hero) .pname { max-width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+/* Phones: keep hand number, blinds and the blind-up countdown visible as a thin second row. */
+@media (max-width: 560px) {
+  .topbar { flex-wrap: wrap; row-gap: 2px; }
+  .tb-info { display: flex; order: 3; width: 100%; gap: 12px; font-size: 11.5px; justify-content: center; }
+}
