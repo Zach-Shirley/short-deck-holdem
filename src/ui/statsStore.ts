@@ -84,6 +84,8 @@ export function useStats(snap: Snapshot): [Stats, () => void] {
       else if (e.t === 'show' && e.id === hero.id) { desc = e.description; showdown = true; if (e.cards.length) c.hole = e.cards; }
       else if (e.t === 'award' && e.id === hero.id) won += e.amount;
     }
+    // A showdown is any hand the human reached without folding while someone else was still in it.
+    if (!me.folded && view.players.filter((q) => !q.folded).length > 1) showdown = true;
     const pot = (view.results ?? []).reduce((a, r) => a + r.amount, 0);
     const net = me.stack - c.start;
     const rank = desc ? ladderIndex(desc) : null;
