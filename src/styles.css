@@ -481,3 +481,48 @@ h1 { font-weight: 700; }
   .seat-row .seg, .seat-row .seat-hint { grid-column: 2 / -1; }
   .dp-options { flex-direction: column; }
 }
+/* Phones: smaller opponent cards that no longer sit on top of name plates, thumb-sized controls,
+   and an action bar that stays put at the bottom of the screen. */
+button, .chip-btn, input[type='range'] { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 560px) {
+  .table-wrap { margin: 34px 10px 46px; min-height: 400px; }
+  .seat .hole { height: 46px; margin-bottom: -10px; }
+  .seat.hero .hole { height: 80px; }
+  .card.md { width: 32px; height: 46px; border-radius: 6px; }
+  .card.md .c-rank { font-size: 13px; }
+  .card.md .c-suit { display: none; }
+  .card.md .c-pip { font-size: 16px; }
+  .card.lg { width: 56px; height: 80px; }
+  .card-slot { width: 40px; height: 58px; }
+  .board { gap: 4px; }
+  .plate { min-width: 78px; padding: 4px 6px; }
+  .pname { font-size: 12px; }
+  .pstack { font-size: 13px; }
+  .seat.hero .plate { min-width: 130px; }
+  .hand-name { font-size: 10.5px; }
+  .winner-banner { max-width: calc(100vw - 20px); }
+  .action-bar { position: sticky; bottom: 0; z-index: 20; border-radius: 16px 16px 0 0; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+  .ab-buttons .btn { min-height: 48px; font-size: 16px; }
+  .chip-btn { min-height: 40px; }
+  .amt { min-height: 42px; font-size: 16px; }
+  input[type='range'] { height: 34px; }
+  kbd { display: none; }
+  .btn.big { min-height: 48px; }
+}
+
+
+/* Narrow phones: a long variant name must not push the top bar wider than the screen. */
+@media (max-width: 560px) {
+  html, body { overflow-x: hidden; }
+  .topbar { gap: 8px; padding-left: 10px; padding-right: 10px; }
+  .brand { font-size: 13px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .tb-actions { gap: 4px; flex-shrink: 0; }
+  .icon-btn { padding: 6px 9px; font-size: 13px; }
+}
+@media (max-width: 560px) {
+  /* Board cards shrink a little so the side seats' name plates don't cover them. */
+  .board .card.lg, .board .card { width: 44px; height: 63px; }
+  .board .card .c-rank { font-size: 17px; }
+  .board .card .c-pip { font-size: 24px; }
+  .card-slot { width: 44px; height: 63px; }
+}
