@@ -32,7 +32,7 @@ npm run build      # or: $env:BASE_PATH='/play/short-deck-holdem/'; npm run buil
 ## Verification
 
 - **Automated tests** (`npm test`, 113): the 36-card deck; flush above full house, and quads/straight flush still above flush; A-6-7-8-9 as a nine-high straight and straight flush, below 6-7-8-9-T, no wraparound, no straight without the six; trips below straight; the fast evaluator against the brute-force reference on 6,000 random 5-7 card hands (score and category identical); the five best cards are always five distinct cards of the hand; showdowns through the engine; 250 bot hands with chips conserved and only 36-card deals; plus the starter's engine, deck, bot and host tests.
-- **Browser play-test:** PLAYTEST_PLACEHOLDER
+- **Browser play-test:** a Haiku agent drove the live site in headless Chromium (2026-12-03): one full game of 30 hands against 5 bots. The sum of all stacks was 6,000 at the end of every hand (checked at hand ends only, not mid-hand), with no page or console errors. It saw all 36 cards and no rank 2, 3, 4 or 5. Across 28 showdowns the winner's hand category was never below another shown hand's. It saw one flush beat a full house (Kings full of Queens lost) and one A-6-7-8-9 straight, nine high, win a pot. The Rules tab shows the 36-card, flush-over-full-house and A-6-7-8-9 lines, with Flush above Full House in the ladder. Reload and Resume, and a second game, were not covered in this run; the Resume code is the one tested in the Joker Hold'em and Omaha repos' host tests.
 - **Not tested:** real phones and tablets, iOS install, screen readers, real people playing hot-seat.
 
 ## Known limitations
