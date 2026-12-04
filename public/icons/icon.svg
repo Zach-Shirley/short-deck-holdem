@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#7a1426"/>
+      <stop offset="0.6" stop-color="#2a060d"/>
+      <stop offset="1" stop-color="#0b0507"/>
+    </radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f1e6e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="rotate(-12 256 280)">
+    <rect x="132" y="128" width="196" height="268" rx="26" fill="#1a0a0d" opacity="0.5" transform="translate(10 12)"/>
+    <rect x="132" y="128" width="196" height="268" rx="26" fill="url(#card)"/>
+    <text x="158" y="196" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="64" fill="#171717">A</text>
+    <path d="M230 236c-34 32-60 52-60 82 0 22 18 36 36 36 12 0 20-5 24-12-2 18-8 30-18 40h36c-10-10-16-22-18-40 4 7 12 12 24 12 18 0 36-14 36-36 0-30-26-50-60-82z" fill="#171717"/>
+  </g>
+  <g transform="rotate(10 300 300)">
+    <rect x="232" y="150" width="196" height="268" rx="26" fill="#1a0a0d" opacity="0.5" transform="translate(10 12)"/>
+    <rect x="232" y="150" width="196" height="268" rx="26" fill="url(#card)"/>
+    <text x="258" y="218" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="64" fill="#d11a36">A</text>
+    <path d="M330 372c-46-36-72-62-72-92 0-20 16-36 36-36 16 0 28 8 36 22 8-14 20-22 36-22 20 0 36 16 36 36 0 30-26 56-72 92z" fill="#d11a36"/>
+  </g>
+</svg>

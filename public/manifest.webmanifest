@@ -1,0 +1,16 @@
+{
+  "name": "Short Deck Hold'em",
+  "short_name": "Short Deck",
+  "description": "Short Deck Hold'em (6+): 36 cards, flush beats full house, A-6-7-8-9 is a straight. Plays offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0507",
+  "theme_color": "#0b0507",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
