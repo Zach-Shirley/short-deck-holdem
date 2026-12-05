@@ -591,3 +591,22 @@ button, .chip-btn, input[type='range'] { touch-action: manipulation; -webkit-tap
 
 .coach { position: relative; z-index: 25; background: #1a0b0f; }
 @media (max-width: 560px) { .controls { display: flex; flex-direction: column; } .coach { margin: 0 10px 14px; } }
+
+/* Challenge Ladder */
+.ladder-strip { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.04); font-size: 13px; color: var(--muted); align-self: center; max-width: 100%; }
+.ladder-strip b { color: var(--text); }
+.ladder-pips { display: flex; gap: 6px; justify-content: center; }
+.ladder-pips i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); border: 1px solid var(--line); }
+.ladder-pips i.done { background: var(--good); }
+.ladder-pips i.now { background: var(--gold); box-shadow: 0 0 8px rgba(240, 195, 106, 0.7); }
+.ladder-pips.big { margin: 4px 0 12px; gap: 12px; }
+.ladder-pips.big i { width: 22px; height: 22px; }
+.ladder-msg { text-align: center; color: var(--muted); margin: 0; }
+.ladder-msg b { color: var(--text); }
+.ladder-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255, 255, 255, 0.03); }
+.ladder-card > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ladder-card span { font-size: 13px; color: var(--muted); }
+.ladder-best { color: var(--gold); font-size: 12.5px; }
+.ladder-card .btn { min-height: 44px; flex: none; }
+.ladder-result .btn { min-height: 44px; }
+@media (max-width: 560px) { .ladder-card { flex-direction: column; align-items: stretch; } .ladder-strip { font-size: 12px; gap: 8px; } }

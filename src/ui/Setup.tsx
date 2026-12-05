@@ -4,6 +4,7 @@ import { savedSession } from '../host/table';
 import { botName, defaultSeats, type GameSettings, type SeatSetup } from '../host/settings';
 import { VARIANT } from '../variant';
 import { NumberField } from './NumberField';
+import { RUNGS, ladderBestText, loadLadderBest } from './Ladder';
 
 const LEVELS: { id: Difficulty; label: string }[] = [
   { id: 'easy', label: 'Easy' },
@@ -11,10 +12,11 @@ const LEVELS: { id: Difficulty; label: string }[] = [
   { id: 'hard', label: 'Hard' },
 ];
 
-export function Setup({ initial, onStart, onResume }: {
+export function Setup({ initial, onStart, onResume, onLadder }: {
   initial: GameSettings;
   onStart: (s: GameSettings) => void;
   onResume: () => void;
+  onLadder: () => void;
 }) {
   const [s, setS] = useState<GameSettings>(initial);
   const canResume = !!savedSession();
@@ -115,6 +117,14 @@ export function Setup({ initial, onStart, onResume }: {
           <button className="btn primary big" disabled={!valid || s.seats.length < 2 || humans === 0} onClick={() => onStart(s)}>
             Deal me in
           </button>
+        </div>
+        <div className="ladder-card">
+          <div>
+            <b>Challenge Ladder</b>
+            <span>Heads-up vs {RUNGS.map((r) => r.name).join(' → ')}. Win to climb, lose and it is over.</span>
+            <small className="ladder-best">{ladderBestText(loadLadderBest())}</small>
+          </div>
+          <button className="btn primary" onClick={onLadder}>Start challenge</button>
         </div>
         {humans === 0 && <p className="warn">Make at least one seat human.</p>}
         {!valid && <p className="warn">Blinds need small ≤ big, and stacks of at least two big blinds.</p>}
