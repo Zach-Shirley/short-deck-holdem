@@ -5,6 +5,7 @@ import { DEFAULT_SETTINGS, loadJSON, saveJSON, type GameSettings, type Preferenc
 import { VARIANT } from '../variant';
 import { ActionBar } from './ActionBar';
 import { DecisionPanel, PassScreen } from './Decision';
+import { Coach } from './Coach';
 import { chips } from './format';
 import { Setup } from './Setup';
 import { SidePanel } from './SidePanel';
@@ -72,7 +73,10 @@ function Game({ table, onQuit, onRestart }: { table: LocalTable; onQuit: () => v
           <Table snap={snap} />
           <div className="controls">
             {myTurn && view ? (
-              <ActionBar view={view} onAct={act} />
+              <>
+                {snap.prefs.coach && <Coach snap={snap} />}
+                <ActionBar view={view} onAct={act} />
+              </>
             ) : deciding && view ? (
               <DecisionPanel view={view} onChoose={(id) => table.choose(id)} />
             ) : (
@@ -178,6 +182,7 @@ function SettingsModal({ prefs, onChange, onClose }: { prefs: Preferences; onCha
         <label className="toggle"><input type="checkbox" checked={prefs.sound} onChange={(e) => onChange({ sound: e.target.checked })} /><span>Sound effects</span></label>
         <label className="toggle"><input type="checkbox" checked={prefs.fourColor} onChange={(e) => onChange({ fourColor: e.target.checked })} /><span>Four-color deck<small>Clubs green, diamonds blue.</small></span></label>
         <label className="toggle"><input type="checkbox" checked={prefs.autoDeal} onChange={(e) => onChange({ autoDeal: e.target.checked })} /><span>Auto-deal the next hand</span></label>
+        <label className="toggle"><input type="checkbox" checked={!!prefs.coach} onChange={(e) => onChange({ coach: e.target.checked })} /><span>Coach: show my win chance<small>An estimate against random hands, shown on your turn.</small></span></label>
         <div className="modal-foot"><span /><button className="btn primary" onClick={onClose}>Done</button></div>
       </div>
     </div>

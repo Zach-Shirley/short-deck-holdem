@@ -583,3 +583,11 @@ button, .chip-btn, input[type='range'] { touch-action: manipulation; -webkit-tap
 .seat.to-act .plate { animation: act-ring 1.6s ease-in-out infinite; }
 @keyframes act-ring { 50% { box-shadow: 0 0 14px rgba(226, 59, 78, 0.55); } }
 @media (prefers-reduced-motion: reduce) { .action-bar, .seat.won .plate, .seat.to-act .plate { animation: none; } }
+
+.coach { margin: 0 0 6px; padding: 6px 12px; border-radius: 10px; font-size: 13px; text-align: center; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); color: var(--muted); }
+.coach b { color: var(--text); font-size: 15px; }
+.coach.ok { border-color: rgba(95, 211, 141, 0.5); }
+.coach.low { border-color: rgba(255, 122, 133, 0.5); }
+
+.coach { position: relative; z-index: 25; background: #1a0b0f; }
+@media (max-width: 560px) { .controls { display: flex; flex-direction: column; } .coach { margin: 0 10px 14px; } }

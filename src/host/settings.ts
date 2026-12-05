@@ -23,6 +23,8 @@ export interface Preferences {
   sound: boolean;
   fourColor: boolean;
   autoDeal: boolean;
+  /** Show an estimated win chance while it is your turn. */
+  coach?: boolean;
 }
 
 const BOT_NAMES = ['Vera', 'Marco', 'Dex', 'Juno', 'Otis', 'Priya', 'Sal', 'Wren', 'Kofi', 'Ines'];
@@ -44,7 +46,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
   handsPerLevel: 10,
 };
 
-export const DEFAULT_PREFS: Preferences = { speed: 1, sound: true, fourColor: false, autoDeal: true };
+export const DEFAULT_PREFS: Preferences = { speed: 1, sound: true, fourColor: false, autoDeal: true, coach: false };
 
 /** Blind multipliers per level; level 0 is the starting blinds. */
 const LEVELS = [1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64];
