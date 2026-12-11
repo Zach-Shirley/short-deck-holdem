@@ -4,6 +4,7 @@ import { savedSession } from '../host/table';
 import { botName, defaultSeats, type GameSettings, type SeatSetup } from '../host/settings';
 import { VARIANT } from '../variant';
 import { NumberField } from './NumberField';
+import { loadBest } from './Ladder';
 
 const LEVELS: { id: Difficulty; label: string }[] = [
   { id: 'easy', label: 'Easy' },
@@ -11,11 +12,13 @@ const LEVELS: { id: Difficulty; label: string }[] = [
   { id: 'hard', label: 'Hard' },
 ];
 
-export function Setup({ initial, onStart, onResume }: {
+export function Setup({ initial, onStart, onResume, onLadder }: {
   initial: GameSettings;
   onStart: (s: GameSettings) => void;
   onResume: () => void;
+  onLadder: () => void;
 }) {
+  const best = loadBest();
   const [s, setS] = useState<GameSettings>(initial);
   const canResume = !!savedSession();
   const { min, max } = VARIANT.seats;
@@ -55,6 +58,15 @@ export function Setup({ initial, onStart, onResume }: {
           <button className={`mode ${humans > 1 ? 'on' : ''}`} onClick={() => preset('hotseat')}>
             <b>Hot-seat</b><span>Friends share one screen. Cards hide between turns.</span>
           </button>
+        </div>
+
+        <div className="ladder-card">
+          <div>
+            <b>Challenge Ladder</b>
+            <span>Three heads-up matches: Rookie, Regular, Shark. Lose and the run ends.</span>
+            <small className="ladder-best">Best: {best.rungs}/3 · Cleared {best.clears} {best.clears === 1 ? 'time' : 'times'}</small>
+          </div>
+          <button className="btn primary" onClick={onLadder}>Start challenge</button>
         </div>
 
         <div className="seat-count">

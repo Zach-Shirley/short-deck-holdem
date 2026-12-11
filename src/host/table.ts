@@ -221,6 +221,8 @@ export class LocalTable {
     this.autoDealAt = null;
     const active = this.players.filter((p) => !p.busted && p.stack > 0);
     if (active.length < 2) return;
+    // Save before the very first deal too, so a reload during hand 1 can still resume.
+    if (this.handNumber === 0) this.saveSession();
     const n = this.players.length;
     let b = this.buttonSeat;
     for (let k = 0; k < n; k++) {

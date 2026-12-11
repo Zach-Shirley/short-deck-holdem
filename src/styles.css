@@ -591,3 +591,137 @@ button, .chip-btn, input[type='range'] { touch-action: manipulation; -webkit-tap
 
 .coach { position: relative; z-index: 25; background: #1a0b0f; }
 @media (max-width: 560px) { .controls { display: flex; flex-direction: column; } .coach { margin: 0 10px 14px; } }
+
+/* Challenge Ladder */
+.ladder-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 20px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(240, 195, 106, 0.35); background: var(--panel-2); }
+.ladder-card > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ladder-card span { font-size: 13px; color: var(--muted); }
+.ladder-best { color: var(--gold); font-size: 12px; }
+.ladder-card .btn { min-height: 44px; white-space: nowrap; flex: none; }
+.ladder-strip { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 6px 12px; font-size: 13px; color: var(--muted); background: var(--bg2); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.ladder-strip b { color: var(--text); }
+.ladder-pips { display: inline-flex; gap: 6px; justify-content: center; }
+.ladder-pips i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.1); }
+.ladder-pips i.cur { border-color: var(--gold); box-shadow: 0 0 8px rgba(240, 195, 106, 0.7); background: rgba(240, 195, 106, 0.3); }
+.ladder-pips i.done { background: var(--gold); border-color: var(--gold); }
+.ladder-pips.big { gap: 12px; margin: 10px 0; }
+.ladder-pips.big i { width: 22px; height: 22px; }
+.ladder-sum { text-align: center; color: var(--muted); }
+.ladder-over .modal-foot .btn { min-height: 44px; }
+@media (max-width: 560px) { .ladder-card { flex-direction: column; align-items: stretch; } .ladder-card .btn { width: 100%; } }
+
+/* Stacked layout (phones, and short landscape screens): the page scrolls as one document and the
+   controls stay pinned to the bottom of the screen, so Fold / Call / Raise are never below the fold. */
+@media (max-width: 860px) {
+  html, body, #root { height: auto; min-height: 100%; }
+  body { overflow: visible; }
+  html { overflow-x: clip; }
+  .game { height: auto; min-height: 100vh; min-height: 100dvh; }
+  .main, .play { flex: none; min-height: auto; }
+  .setup { height: auto; min-height: 100dvh; overflow: visible; }
+  .controls { position: sticky; bottom: 0; z-index: 20; }
+  .controls .action-bar { position: static; }
+  .coach { margin-bottom: 0; }
+}
+@media (max-width: 560px) {
+  .controls { margin: 0 -8px; gap: 4px; }
+  .controls .action-bar { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); gap: 6px; }
+  .controls .action-bar input[type='range'] { height: 30px; }
+}
+
+/* Short screens (landscape phones): keep blinds visible, fit dialogs, and compact the controls. */
+@media (max-height: 500px) {
+  .tb-info { display: flex; gap: 12px; font-size: 11.5px; }
+  .topbar { padding-top: 4px; padding-bottom: 4px; }
+  .modal { max-height: 96dvh; padding: 12px 18px; }
+  .modal h2 { margin: 0 0 6px; font-size: 18px; }
+  .modal .toggle { margin: 4px 0; }
+  .modal .toggle small { display: none; }
+  .modal .set-row { margin: 4px 0; }
+  .modal .modal-foot { position: sticky; bottom: -12px; background: #1a0b0f; padding: 6px 0; margin-top: 4px; }
+  .controls .action-bar { display: flex; flex-wrap: wrap; align-items: center; padding: 6px 10px; gap: 6px; }
+  .controls .action-bar input[type='range'], .controls .action-bar .ab-info { display: none; }
+}
+
+/* Landscape phones: table on the left, controls in a column on the right, all on one screen. */
+@media (max-height: 500px) and (min-width: 560px) and (orientation: landscape) {
+  .main .play { flex-direction: row; height: calc(100dvh - 52px); padding: 4px 8px; gap: 8px; }
+  .play .table-wrap { flex: 1; min-width: 0; min-height: 0; margin: 26px 34px 30px; }
+  .play .controls { position: static; width: 236px; margin: 0; justify-content: flex-end; overflow-y: auto; gap: 4px; }
+  .play .controls .action-bar { padding: 6px; gap: 4px; }
+  .play .ab-buttons { flex-wrap: wrap; gap: 4px; }
+  .play .ab-buttons .btn { flex: 1 1 45%; min-height: 40px; font-size: 13px; padding: 4px 6px; }
+  .play .controls .chip-btn { min-height: 36px; padding: 2px 6px; font-size: 12px; }
+  .play .controls kbd { display: none; }
+  .play .controls .coach { margin: 0; font-size: 11.5px; padding: 3px 6px; }
+  .play .seat .hole { height: 30px; }
+  .play .seat.hero .hole { height: 44px; }
+  .play .card.md { width: 24px; height: 34px; }
+  .play .card.md .c-rank { font-size: 11px; top: 2px; left: 2px; }
+  .play .card.md .c-pip { font-size: 12px; right: 2px; bottom: 1px; }
+  .play .card.md .c-suit { display: none; }
+  .play .card.lg { width: 34px; height: 48px; }
+  .play .card.lg .c-rank { font-size: 14px; top: 3px; left: 3px; }
+  .play .card.lg .c-pip { font-size: 18px; right: 3px; bottom: 2px; }
+  .play .card.lg .c-suit { display: none; }
+  .play .board .card, .play .board .card-slot { width: 32px; height: 46px; }
+  .play .plate { min-width: 70px; padding: 2px 5px; }
+  .play .pname, .play .pstack { font-size: 11px; }
+  .play .seat-stack { display: none; }
+}
+
+/* Portrait phones: a one-row top bar and solid (not see-through) pinned controls. */
+@media (max-width: 420px) {
+  .topbar { column-gap: 6px; padding-top: 6px; padding-bottom: 4px; }
+  .brand { font-size: 13px; flex: 1 1 0; }
+  .tb-actions { gap: 4px; }
+  .tb-actions .icon-btn { padding: 4px 8px; font-size: 12.5px; }
+}
+@media (max-width: 560px) {
+  .controls { background: #14070a; border-radius: 16px 16px 0 0; }
+  .controls .coach { margin: 0; border-radius: 12px 12px 0 0; }
+}
+
+/* Short portrait phones (iPhone SE size): table and every control fit one screen. */
+@media (max-width: 560px) and (max-height: 700px) {
+  .play { padding-top: 2px; gap: 2px; }
+  .play .table-wrap { min-height: 292px; height: calc(100dvh - 262px); margin: 24px 6px 28px; }
+  .play .seat .hole { height: 34px; }
+  .play .seat.hero .hole { height: 56px; }
+  .play .card.md { width: 26px; height: 36px; }
+  .play .card.md .c-rank { font-size: 12px; top: 2px; left: 3px; }
+  .play .card.md .c-pip { font-size: 13px; right: 2px; bottom: 1px; }
+  .play .card.lg { width: 42px; height: 60px; }
+  .play .card.lg .c-rank { font-size: 17px; }
+  .play .card.lg .c-pip { font-size: 22px; }
+  .play .card.lg .c-suit { display: none; }
+  .play .board .card, .play .board .card-slot { width: 34px; height: 49px; }
+  .play .plate { padding: 2px 5px; }
+  .play .pname, .play .pstack { font-size: 11.5px; }
+  .play .controls .coach { font-size: 11.5px; padding: 3px 8px; }
+  .play .controls .coach b { font-size: 12.5px; }
+  .play .controls .ab-info, .play .controls input[type='range'], .play .controls .action-bar small, .play .controls .ab-sizing small { display: none; }
+  .play .controls .ab-buttons { flex-wrap: nowrap; gap: 6px; }
+  .play .controls .ab-buttons .btn { min-height: 44px; font-size: 14px; padding: 4px 6px; flex: 1; min-width: 0; }
+  .play .controls .chip-btn { min-height: 40px; }
+}
+@media (max-width: 560px) and (max-height: 700px) {
+  .play .controls .minmax { display: none; }
+  .play .controls .ab-sizing { display: flex; align-items: stretch; gap: 6px; }
+  .play .controls .presets { flex: 1; min-width: 0; gap: 4px; }
+  .play .controls .presets .chip-btn { min-width: 0; padding: 2px; font-size: 12px; }
+  .play .controls .amt { width: 62px; flex: none; min-height: 40px; }
+  .play .controls .amt input { width: 100%; }
+}
+
+/* The dealer button and chip stacks on edge seats may poke past the screen; never let that scroll the page. */
+.game { overflow-x: clip; }
+
+/* Small hero cards must show the suit in the corner: the big pip is often covered by the name plate. */
+@media (max-width: 560px) and (max-height: 700px) {
+  .play .seat.hero .card.lg .c-suit { display: block; top: 20px; left: 4px; font-size: 14px; }
+  .play .seat.hero .card.lg .c-rank { left: 4px; }
+}
+@media (max-height: 500px) and (min-width: 560px) and (orientation: landscape) {
+  .play .seat.hero .card.lg .c-suit { display: block; top: 17px; left: 3px; font-size: 12px; }
+}
