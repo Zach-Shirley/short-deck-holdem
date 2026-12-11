@@ -6,6 +6,7 @@ import { advanceStreet, applyAction, startHand } from '../src/engine/hand';
 import { seededRandomInt } from '../src/engine/deck';
 import { viewFor } from '../src/engine/view';
 import { seats, start } from './helpers';
+import { VARIANT } from '../src/variant';
 
 function mulberry(seed: number) {
   const r = seededRandomInt(seed);
@@ -76,5 +77,28 @@ describe('bots', () => {
     }
     expect(raises).toBeGreaterThan(180);
     expect(folds).toBeGreaterThan(180);
+  });
+});
+
+describe('difficulty levels', () => {
+  it('Hard raises before the flop far more often than Easy', () => {
+    const rate = (difficulty: Difficulty) => {
+      const rand = mulberry(41);
+      const deal = seededRandomInt(17);
+      let raises = 0;
+      for (let k = 0; k < 150; k++) {
+        const s = startHand({ smallBlind: 5, bigBlind: 10, ante: 0 }, seats([1000, 1000]), 0, { rand: deal, rules: VARIANT.rules });
+        const id = s.players[s.toAct!].id;
+        const a = decide({ view: viewFor(s, id), personality: PERSONALITIES[4], difficulty, rand, rules: VARIANT.rules });
+        if (a.type === 'raise') raises++;
+      }
+      return raises / 150;
+    };
+    const easy = rate('easy');
+    const medium = rate('medium');
+    const hard = rate('hard');
+    expect(easy).toBeLessThan(0.25);
+    expect(medium).toBeGreaterThan(easy + 0.1);
+    expect(hard).toBeGreaterThan(medium + 0.15);
   });
 });
