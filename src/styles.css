@@ -726,6 +726,18 @@ button, .chip-btn, input[type='range'] { touch-action: manipulation; -webkit-tap
   .play .seat.hero .card.lg .c-suit { display: block; top: 17px; left: 3px; font-size: 12px; }
 }
 
+/* Phones on their side, with the challenge strip showing: leave room for it so your cards aren't cut off. */
+@media (max-height: 500px) and (min-width: 560px) and (orientation: landscape) {
+  body { overflow: auto; }
+  .game { height: auto; min-height: 100%; }
+  .main { flex-direction: column; }
+  .main, .main .play { flex: none; }
+  .side { width: auto; height: 320px; border-left: none; border-top: 1px solid var(--line); }
+  .topbar { padding-top: 4px; padding-bottom: 4px; }
+  .ladder-strip { padding: 2px 12px; font-size: 12px; }
+  .ladder-strip + .main .play { height: calc(100dvh - 80px); }
+}
+
 /* The Deal button stays on screen at every size, with the reason beside it when it can't be pressed */
 .setup-card { overflow: visible; }
 .setup-actions { position: sticky; bottom: 0; z-index: 5; align-items: center; margin: 18px -14px -14px; padding: 12px 14px; background: #1a0b0f; border-radius: 14px 14px 0 0; box-shadow: 0 16px 0 #1a0b0f; }
