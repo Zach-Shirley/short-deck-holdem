@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { PlayerAction } from '../engine/types';
-import { LocalTable, type Snapshot } from '../host/table';
+import { LocalTable, savedSession, type Snapshot } from '../host/table';
 import { DEFAULT_SETTINGS, loadJSON, saveJSON, type GameSettings, type Preferences } from '../host/settings';
 import { VARIANT } from '../variant';
 import { ActionBar } from './ActionBar';
@@ -8,7 +8,7 @@ import { DecisionPanel, PassScreen } from './Decision';
 import { Coach } from './Coach';
 import { chips } from './format';
 import { Setup } from './Setup';
-import { LadderOver, LadderStrip, ladderSettings, type LadderRun } from './Ladder';
+import { LadderOver, LadderStrip, ladderSettings, savedNextRung, type LadderRun } from './Ladder';
 import { SidePanel } from './SidePanel';
 import { useStats } from './statsStore';
 import { Tutorial, tutorialSeen } from './Tutorial';
@@ -26,6 +26,7 @@ export function App() {
     // A challenge run is saved beside the table, so Resume after a reload stays on the ladder.
     if (resume) run = loadJSON<LadderRun | null>('ladderRun', null);
     else saveJSON('ladderRun', run);
+    saveJSON('ladderNext', null);
     setLadder(run);
     if (!resume) {
       if (!run) saveJSON('settings', s);
@@ -38,7 +39,14 @@ export function App() {
 
   useEffect(() => () => table?.destroy(), [table]);
 
-  if (!table) return <Setup key={bestTick} initial={settings} onStart={(s) => start(s)} onResume={() => start(settings, true)} onLadder={() => start(ladderSettings(0), false, { rung: 0, cleared: 0 })} />;
+  const resume = () => {
+    // Left on the "Beat ...!" screen: no table is saved, so go on to the next rung.
+    const next = savedSession() ? null : savedNextRung();
+    if (next) start(ladderSettings(next.rung), false, next);
+    else start(settings, true);
+  };
+
+  if (!table) return <Setup key={bestTick} initial={settings} onStart={(s) => start(s)} onResume={resume} onLadder={() => start(ladderSettings(0), false, { rung: 0, cleared: 0 })} />;
   const quit = () => { table.destroy(); setTable(null); setLadder(null); };
   return (
     <Game

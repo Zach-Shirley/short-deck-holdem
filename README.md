@@ -40,7 +40,7 @@ npm run build      # or: $env:BASE_PATH='/play/short-deck-holdem/'; npm run buil
 - No online multiplayer; hot-seat only.
 - Rule choices: three of a kind loses to a straight (some rooms rank it the other way), and there is no button-blind or ante structure; blinds are the standard small and big blind.
 - Bots are heuristic and the three levels play differently. **Easy** plays too many hands, mostly calls, bets small and rarely bluffs. **Medium** raises its good hands and eases off against big bets. **Hard** raises or folds before the flop, bets its strong hands and draws, and takes big bets more seriously. None of them model your tendencies, so a patient player can still beat them. Measured bot against bot by simulation (2026-12-11, heads-up, same deals played from both sides, postflop equity at a fifth of the in-game sample count to keep it fast): over 1,600 hands Hard won 232 ±72 big blinds per 100 from Easy, Medium won 77 ±37 from Easy and Hard won 69 ±59 from Medium. Over 200 Ladder-format matches each, Hard beat Easy 70% of the time, Medium beat Easy 66% and Hard beat Medium 60%.
-- No rebuys; busted players are out. Reloading the page during the first hand of a game starts over (nothing is saved yet); after that the next deck is saved so a reload cannot re-deal.
+- No rebuys; busted players are out. The hand in progress and the next deck are saved, so a reload picks up where you left and cannot re-deal.
 
 ## Story
 

@@ -4,7 +4,7 @@ import { savedSession } from '../host/table';
 import { botName, defaultSeats, type GameSettings, type SeatSetup } from '../host/settings';
 import { VARIANT } from '../variant';
 import { NumberField } from './NumberField';
-import { loadBest } from './Ladder';
+import { loadBest, savedNextRung } from './Ladder';
 
 const LEVELS: { id: Difficulty; label: string }[] = [
   { id: 'easy', label: 'Easy' },
@@ -20,7 +20,7 @@ export function Setup({ initial, onStart, onResume, onLadder }: {
 }) {
   const best = loadBest();
   const [s, setS] = useState<GameSettings>(initial);
-  const canResume = !!savedSession();
+  const canResume = !!savedSession() || !!savedNextRung();
   const { min, max } = VARIANT.seats;
 
   const setSeats = (n: number) => {

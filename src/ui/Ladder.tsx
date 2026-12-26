@@ -18,6 +18,15 @@ export interface LadderBest { rungs: number; clears: number }
 const NO_BEST: LadderBest = { rungs: 0, clears: 0 };
 export const loadBest = () => loadJSON<LadderBest>('ladder', NO_BEST);
 
+/** The rung waiting after a win. Kept apart from `ladderRun`, which is still there after a loss. */
+export function saveNextRung(run: LadderRun) {
+  saveJSON('ladderNext', { rung: run.rung + 1, cleared: run.cleared + 1 });
+}
+export function savedNextRung(): LadderRun | null {
+  const n = loadJSON<LadderRun | null>('ladderNext', null);
+  return n && RUNGS[n.rung] ? n : null;
+}
+
 export function ladderSettings(rung: number): GameSettings {
   const r = RUNGS[rung];
   return {
@@ -68,6 +77,7 @@ export function LadderOver({ snap, run, onNext, onAgain, onMenu, onResult }: {
     const b = loadBest();
     const next: LadderBest = { rungs: Math.max(b.rungs, cleared), clears: b.clears + (won && last ? 1 : 0) };
     saveJSON('ladder', next);
+    if (!finished) saveNextRung(run);
     onResult(cleared);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 

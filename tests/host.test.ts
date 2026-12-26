@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LocalTable, type Snapshot } from '../src/host/table';
 import type { GameSettings } from '../src/host/settings';
 import { holdem } from '../src/variant/holdem';
@@ -116,5 +116,80 @@ describe('reloading mid-game', () => {
     expect(hole(b)).toEqual(first);
     b.destroy();
     vi.unstubAllGlobals();
+  });
+});
+
+describe('leaving in the middle of a hand', () => {
+  const store = new Map<string, string>();
+  const set = settings(['human', 'bot', 'bot']);
+  const open = (resume = false) => new LocalTable(set, { prefs: PREFS, resume });
+  beforeEach(() => {
+    vi.useFakeTimers();
+    store.clear();
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** Play on, never risking much and taking the first choice, until `stop` says so. */
+  function playUntil(t: LocalTable, stop: (s: Snapshot) => boolean) {
+    for (let guard = 0; guard < 20000; guard++) {
+      const s = t.getSnapshot();
+      if (stop(s)) return s;
+      if (s.status === 'hand-over') t.nextHand();
+      else if (s.view?.legal) t.act({ type: s.view.legal.canCheck ? 'check' : s.view.legal.callAmount <= 40 ? 'call' : 'fold' });
+      else if (s.view?.decision?.mustChoose) t.choose(s.view.decision.options[0].id);
+      else vi.advanceTimersByTime(5);
+    }
+    throw new Error('never got there');
+  }
+
+  it('Resume brings back the same hand at the same point', () => {
+    const a = open();
+    const left = playUntil(a, (s) => !!s.view?.legal && s.view.board.length >= 3);
+    a.destroy();
+    const b = open(true);
+    b.nextHand(); // the page asks for a deal on Resume; it must not replace the hand
+    expect(b.getSnapshot().view).toEqual(left.view);
+    expect(b.getSnapshot().players).toEqual(left.players);
+    const end = playUntil(b, (s) => s.status !== 'playing');
+    expect(end.view!.handNumber).toBe(left.view!.handNumber);
+    expect(end.players.reduce((n, p) => n + p.stack, 0) + end.carry).toBe(900);
+    b.destroy();
+  });
+
+  it('Resume finishes a hand that was left between its last action and "Hand over"', () => {
+    const a = open();
+    const left = playUntil(a, (s) => s.status === 'playing' && s.view?.phase === 'complete');
+    a.destroy();
+    const b = open(true);
+    b.nextHand();
+    const end = playUntil(b, (s) => s.status !== 'playing');
+    expect(end.view!.handNumber).toBe(left.view!.handNumber);
+    for (const p of left.view!.players) expect(end.players.find((x) => x.id === p.id)!.stack).toBe(p.stack);
+    b.destroy();
+  });
+
+  it('a save from before hands were kept still loads', () => {
+    const a = open();
+    const left = playUntil(a, (s) => s.status === 'hand-over' && s.view !== null);
+    a.destroy();
+    for (const [k, v] of store) if (k.includes(':session:')) { const old = JSON.parse(v); delete old.hand; store.set(k, JSON.stringify(old)); }
+    const b = open(true);
+    expect(b.getSnapshot().status).toBe('hand-over');
+    expect(b.getSnapshot().players).toEqual(left.players);
+    b.nextHand();
+    expect(b.getSnapshot().view!.handNumber).toBe(left.view!.handNumber + 1);
+    b.destroy();
+  });
+
+  it('a closed table does not deal or save', () => {
+    const a = open();
+    a.destroy();
+    a.nextHand();
+    expect(a.getSnapshot().status).toBe('hand-over');
+    expect(store.size).toBe(0);
   });
 });

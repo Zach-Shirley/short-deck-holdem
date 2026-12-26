@@ -64,8 +64,9 @@ export function useStats(snap: Snapshot): [Stats, () => void] {
     if (!hero || !view) return;
     const me = view.players.find((p) => p.id === hero.id);
     if (!me) return;
+    // A hand first seen already complete was counted before the player left and resumed.
     if (!cur.current || cur.current.n !== view.handNumber) {
-      cur.current = { n: view.handNumber, start: me.stack + me.total, hole: [], done: false };
+      cur.current = { n: view.handNumber, start: me.stack + me.total, hole: [], done: view.phase === 'complete' };
     }
     const c = cur.current;
     const seen = me.hole.filter((x): x is Card => x !== null);
